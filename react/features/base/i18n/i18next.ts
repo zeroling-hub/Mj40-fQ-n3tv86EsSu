@@ -85,7 +85,7 @@ const options: i18next.InitOptions = {
         }
     },
     defaultNS: 'main',
-    fallbackLng: DEFAULT_LANGUAGE,
+    fallbackLng: navigator.product === 'ReactNative' ? [ 'zh-CN', DEFAULT_LANGUAGE ] : DEFAULT_LANGUAGE,
     interpolation: {
         escapeValue: false // not needed for react as it escapes by default
     },
@@ -136,6 +136,11 @@ i18next.addResourceBundle(
 // import, but imports can only be placed at the top, and it would be too early,
 // since i18next is not yet initialized at that point.
 require('./BuiltinLanguages');
+
+// Force Simplified Chinese on React Native APK builds.
+if (navigator.product === 'ReactNative') {
+    void i18next.changeLanguage('zh-CN');
+}
 
 // Label change through dynamic branding is available only for web
 if (typeof APP !== 'undefined') {
