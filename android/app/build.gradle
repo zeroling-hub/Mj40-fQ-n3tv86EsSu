@@ -87,7 +87,7 @@ android {
         jvmToolchain(rootProject.ext.jvmToolchainVersion)
     }
 
-    namespace 'com.yunhuice.meet'
+    namespace 'org.jitsi.meet'
 }
 
 dependencies {
