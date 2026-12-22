@@ -18,7 +18,7 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
 
     defaultConfig {
-        applicationId 'org.jitsi.meet'
+        applicationId 'com.yunhuice.meet'
         versionCode vcode
         versionName project.appVersion
 
@@ -87,7 +87,7 @@ android {
         jvmToolchain(rootProject.ext.jvmToolchainVersion)
     }
 
-    namespace 'org.jitsi.meet'
+    namespace 'com.yunhuice.meet'
 }
 
 dependencies {
